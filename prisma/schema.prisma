@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Config {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  version   Int      @unique
+  data      String
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Lead {
+  id            String   @id @map("_id")
+  capturedAt    DateTime @default(now())
+  configVersion Int
+  name          String
+  phone         String
+  email         String
+  answers       String
+  estimateLow   Float
+  estimateHigh  Float
+}
